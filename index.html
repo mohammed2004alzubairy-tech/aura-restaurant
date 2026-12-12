@@ -1,0 +1,927 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AURA | أورا — Luxury Gourmet Burger &amp; Flame Grill</title>
+  <meta name="description"
+    content="AURA | أورا — dry-aged beef, live-flame grilling and handcrafted sauces. Reserve a table or order your gourmet burger via WhatsApp.">
+  <meta name="theme-color" content="#0A0A0A">
+  <meta name="color-scheme" content="dark">
+
+  <meta property="og:type" content="restaurant">
+  <meta property="og:site_name" content="AURA | أورا">
+  <meta property="og:title" content="AURA | أورا — Luxury Gourmet Burger &amp; Flame Grill">
+  <meta property="og:description"
+    content="Dry-aged beef, live-flame grilling and handcrafted sauces. Where fire meets finesse — حيث تلتقي النار بالأناقة.">
+  <meta property="og:image"
+    content="https://images.unsplash.com/photo-1512152272829-e3139592d56f?auto=format&fit=crop&w=1200&h=630&q=80">
+  <meta property="og:image:alt" content="A gourmet AURA burger in dark, moody light">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="ar_AR">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="icon" type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230A0A0A'/%3E%3Cg fill='none' stroke='%23D4AF37' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='32' cy='32' r='22'/%3E%3Cpath d='M21 44L32 17l11 27'/%3E%3Cpath d='M32 41c-4.2-3.8-4.2-8 0-12.2 4.2 4.200 4.200 8.400 0 12.200z' fill='%23D4AF37'/%3E%3C/g%3E%3C/svg%3E">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://images.unsplash.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet">
+
+  <script>
+(function () {
+      var root = document.documentElement;
+      root.classList.add('js');
+      try {
+        var saved = localStorage.getItem('aura_lang');
+        var lang = saved === 'ar' ? 'ar' : 'en';
+        root.lang = lang;
+        root.dir = lang === 'ar' ? 'rtl' : 'ltr';
+        var savedTheme = localStorage.getItem('aura_theme');
+        var theme = savedTheme === 'light' ? 'light' : 'dark';
+        root.dataset.theme = theme;
+        var tc = document.querySelector('meta[name="theme-color"]');
+        if (tc) tc.setAttribute('content', theme === 'light' ? '#FAF8F5' : '#0A0A0A');
+        var cs = document.querySelector('meta[name="color-scheme"]');
+        if (cs) cs.setAttribute('content', theme);
+      } catch (e) {
+        root.dataset.theme = 'dark';
+      }
+
+      var svg = "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 600'>" +
+        "<defs><radialGradient id='g' cx='50%' cy='45%' r='70%'><stop offset='0' stop-color='#241d0c'/><stop offset='1' stop-color='#0A0A0A'/></radialGradient></defs>" +
+        "<rect width='800' height='600' fill='url(#g)'/>" +
+        "<g transform='translate(352 232) scale(1.5)' fill='none' stroke='#D4AF37' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round' opacity='.7'>" +
+        "<circle cx='32' cy='32' r='28'/><path d='M19 46L32 14l13 32'/><path d='M32 43c-5-4.5-5-9.5 0-14.5 5 5 5 10 0 14.5z' fill='#D4AF37'/></g></svg>";
+      window.AURA_IMG_FALLBACK = 'data:image/svg+xml,' + encodeURIComponent(svg);
+      window.auraImgFallback = function (img) {
+        img.onerror = null;
+        img.removeAttribute('srcset');
+        img.src = window.AURA_IMG_FALLBACK;
+        img.classList.add('img-fallback');
+      };
+    })();
+  </script>
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            obsidian: 'rgb(var(--obsidian-rgb) / <alpha-value>)',
+            surface: 'rgb(var(--surface-rgb) / <alpha-value>)',
+            elevated: 'rgb(var(--elevated-rgb) / <alpha-value>)',
+            gold: {
+              DEFAULT: 'rgb(var(--gold-rgb) / <alpha-value>)',
+              light: 'rgb(var(--gold-light-rgb) / <alpha-value>)',
+              muted: 'var(--gold-muted)'
+            },
+            ink: 'rgb(var(--ink-rgb) / <alpha-value>)',
+            mute: 'rgb(var(--mute-rgb) / <alpha-value>)'
+          },
+          fontFamily: {
+            display: ['var(--font-display)'],
+            body: ['var(--font-body)']
+          },
+          boxShadow: {
+            gold: '0 0 0 1px rgba(212,175,55,.35), 0 12px 40px -12px rgba(212,175,55,.35)',
+            lift: '0 24px 60px -24px rgba(0,0,0,.9)'
+          }
+        }
+      }
+    };
+  </script>
+  <link rel="stylesheet" href="css/custom.css">
+</head>
+
+<body class="bg-obsidian text-ink font-body antialiased selection:bg-gold selection:text-obsidian">
+
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <defs>
+      <symbol id="i-emblem" viewBox="0 0 64 64">
+        <circle cx="32" cy="32" r="27" fill="none" stroke="currentColor" stroke-width="2.5" />
+        <circle cx="32" cy="32" r="22" fill="none" stroke="currentColor" stroke-width="1" opacity=".45" />
+        <path d="M19 46L32 14l13 32" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"
+          stroke-linejoin="round" />
+        <path d="M32 43c-5-4.5-5-9.5 0-14.5 5 5 5 10 0 14.5z" fill="currentColor" stroke="none" />
+      </symbol>
+      <symbol id="i-cart" viewBox="0 0 24 24">
+        <path d="M3 4h2l2.4 11.2a1 1 0 0 0 1 .8h8.8a1 1 0 0 0 1-.76L20 8H6.2" />
+        <circle cx="9.5" cy="20" r="1.2" />
+        <circle cx="17" cy="20" r="1.2" />
+      </symbol>
+      <symbol id="i-close" viewBox="0 0 24 24">
+        <path d="M6 6l12 12M18 6L6 18" />
+      </symbol>
+      <symbol id="i-menu" viewBox="0 0 24 24">
+        <path d="M4 7h16M4 12h16M4 17h16" />
+      </symbol>
+      <symbol id="i-plus" viewBox="0 0 24 24">
+        <path d="M12 5v14M5 12h14" />
+      </symbol>
+      <symbol id="i-minus" viewBox="0 0 24 24">
+        <path d="M5 12h14" />
+      </symbol>
+      <symbol id="i-trash" viewBox="0 0 24 24">
+        <path d="M4 7h16M10 11v6M14 11v6M6 7l1 12a1 1 0 0 0 1 1h8a1 1 0 0 0 1-1l1-12M9 7V4h6v3" />
+      </symbol>
+      <symbol id="i-whatsapp" viewBox="0 0 24 24">
+        <path d="M3.5 20.5l1.3-4.2A8.5 8.5 0 1 1 8 19.3l-4.5 1.2z" />
+        <path
+          d="M9 8.5c0 3 2.5 5.500 5.500 5.500l1-1.400-1.900-1-.8.700a3.600 3.600 0 0 1-1.600-1.600l.7-.8-1-1.900L9 8.500z" />
+      </symbol>
+      <symbol id="i-star" viewBox="0 0 24 24">
+        <path
+          d="M12 2.800l2.800 5.900 6.400.9-4.700 4.500 1.100 6.400L12 17.400l-5.600 3.100 1.100-6.400L2.800 9.600l6.400-.9L12 2.800z"
+          fill="currentColor" stroke="none" />
+      </symbol>
+      <symbol id="i-flame" viewBox="0 0 24 24">
+        <path
+          d="M12 3c1 3.500 5 5.500 5 10a5 5 0 0 1-10 0c0-2 1-3.200 2-4.200.3 1.400 1 2.200 2 2.400C10.600 8.200 11 5.500 12 3z" />
+      </symbol>
+      <symbol id="i-clock" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="8.500" />
+        <path d="M12 7v5l3 2" />
+      </symbol>
+      <symbol id="i-calendar" viewBox="0 0 24 24">
+        <rect x="3" y="5" width="18" height="16" rx="2" />
+        <path d="M16 3v4M8 3v4M3 10h18" />
+      </symbol>
+      <symbol id="i-drop" viewBox="0 0 24 24">
+        <path d="M12 3s6 6.200 6 10.500a6 6 0 0 1-12 0C6 9.200 12 3 12 3z" />
+      </symbol>
+      <symbol id="i-pin" viewBox="0 0 24 24">
+        <path d="M12 21s7-6.200 7-11.500A7 7 0 0 0 5 9.500C5 14.800 12 21 12 21z" />
+        <circle cx="12" cy="9.500" r="2.500" />
+      </symbol>
+      <symbol id="i-phone" viewBox="0 0 24 24">
+        <path
+          d="M5 4h3.500l1.500 4-2 1.300a11 11 0 0 0 5.700 5.700L15 13l4 1.500V18a2 2 0 0 1-2 2A13 13 0 0 1 3 6a2 2 0 0 1 2-2z" />
+      </symbol>
+      <symbol id="i-mail" viewBox="0 0 24 24">
+        <rect x="3" y="5" width="18" height="14" rx="2" />
+        <path d="M3.500 7l8.500 6 8.500-6" />
+      </symbol>
+      <symbol id="i-globe" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="9" />
+        <path d="M3 12h18M12 3c3 3.200 3 14.800 0 18M12 3c-3 3.200-3 14.800 0 18" />
+      </symbol>
+      <symbol id="i-chevron" viewBox="0 0 24 24">
+        <path d="M6 9l6 6 6-6" />
+      </symbol>
+      <symbol id="i-arrow" viewBox="0 0 24 24">
+        <path d="M5 12h14M13 6l6 6-6 6" />
+      </symbol>
+      <symbol id="i-check" viewBox="0 0 24 24">
+        <path d="M5 12.500l4.500 4.500L19 7.500" />
+      </symbol>
+      <symbol id="i-instagram" viewBox="0 0 24 24">
+        <rect x="3.500" y="3.500" width="17" height="17" rx="5" />
+        <circle cx="12" cy="12" r="4" />
+        <circle cx="17.200" cy="6.800" r=".7" fill="currentColor" />
+      </symbol>
+      <symbol id="i-facebook" viewBox="0 0 24 24">
+        <path
+          d="M15 3h-2.500A4.500 4.500 0 0 0 8 7.500V10H5.500v4H8v7h4v-7h2.500l.5-4h-3V7.800c0-.5.400-.8 1-.8h2V3z" />
+      </symbol>
+      <symbol id="i-x" viewBox="0 0 24 24">
+        <path d="M4 4h4l12 16h-4L4 4z" />
+        <path d="M4 20l6.500-7M13.500 11L20 4" />
+      </symbol>
+      <symbol id="i-tiktok" viewBox="0 0 24 24">
+        <path d="M14 3v11.500a3.500 3.500 0 1 1-3.500-3.500" />
+        <path d="M14 3c.4 2.600 2 4.300 4.500 4.600" />
+      </symbol>
+      <symbol id="i-sun" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="4" />
+        <path d="M12 2.5v2.2M12 19.3v2.2M4.7 4.7l1.6 1.6M17.7 17.7l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.7 19.3l1.6-1.6M17.7 6.3l1.6-1.6" />
+      </symbol>
+      <symbol id="i-moon" viewBox="0 0 24 24">
+        <path d="M20.5 14.2A8.5 8.5 0 1 1 9.8 3.5a6.8 6.8 0 0 0 10.7 10.7z" />
+      </symbol>
+      <symbol id="i-grid" viewBox="0 0 24 24">
+        <rect x="3.5" y="3.5" width="7" height="7" rx="1.5" />
+        <rect x="13.5" y="3.5" width="7" height="7" rx="1.5" />
+        <rect x="3.5" y="13.5" width="7" height="7" rx="1.5" />
+        <rect x="13.5" y="13.5" width="7" height="7" rx="1.5" />
+      </symbol>
+      <symbol id="i-list" viewBox="0 0 24 24">
+        <path d="M8.5 6.5h12M8.5 12h12M8.5 17.5h12" />
+        <circle cx="4.5" cy="6.5" r="1.2" fill="currentColor" stroke="none" />
+        <circle cx="4.5" cy="12" r="1.2" fill="currentColor" stroke="none" />
+        <circle cx="4.5" cy="17.5" r="1.2" fill="currentColor" stroke="none" />
+      </symbol>
+    </defs>
+  </svg>
+
+  <a href="#menu"
+    class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:start-3 focus:z-[100] focus:bg-gold focus:text-obsidian focus:px-4 focus:py-2 focus:rounded-lg"
+    data-i18n="a11y.skip">Skip to menu</a>
+
+  <header id="navbar" class="fixed inset-x-0 top-0 z-50 navbar-glass">
+    <div class="mx-auto flex h-[72px] max-w-7xl items-center justify-between gap-3 px-4 sm:px-6 lg:px-8">
+
+      <a href="#home" class="group flex items-center gap-2.5" aria-label="AURA | أورا">
+        <svg class="h-9 w-9 text-gold transition-transform duration-500 group-hover:rotate-[20deg]" aria-hidden="true">
+          <use href="#i-emblem" />
+        </svg>
+        <span class="flex items-baseline gap-2 leading-none">
+          <span class="brand-latin text-2xl font-bold tracking-[0.18em] shimmer-text">AURA</span>
+          <span class="text-gold/60" aria-hidden="true">|</span>
+          <span class="font-ar-brand text-xl font-bold text-ink">أورا</span>
+        </span>
+      </a>
+
+      <nav class="hidden items-center gap-1 lg:flex" aria-label="Primary">
+        <a href="#home" class="nav-link" data-nav="home" data-i18n="nav.home">Home</a>
+        <a href="#menu" class="nav-link" data-nav="menu" data-i18n="nav.menu">Menu</a>
+        <a href="#story" class="nav-link" data-nav="story" data-i18n="nav.story">Our Story</a>
+        <a href="#reviews" class="nav-link" data-nav="reviews" data-i18n="nav.reviews">Reviews</a>
+        <a href="#contact" class="nav-link" data-nav="contact" data-i18n="nav.contact">Contact</a>
+      </nav>
+
+      <div class="flex items-center gap-2 sm:gap-3">
+        <button id="themeBtn" type="button" class="icon-btn" aria-label="Switch to light mode">
+          <svg class="icon h-[18px] w-[18px]" aria-hidden="true">
+            <use href="#i-sun" />
+          </svg>
+        </button>
+
+        <button id="langBtn" type="button" class="icon-btn gap-1.5 px-3 text-sm font-semibold"
+          aria-label="Switch language">
+          <svg class="icon h-[18px] w-[18px]" aria-hidden="true">
+            <use href="#i-globe" />
+          </svg>
+          <span id="langBtnLabel">عربي</span>
+        </button>
+
+        <button id="cartBtn" type="button" class="icon-btn relative" aria-label="Open cart" data-i18n-aria="nav.cart"
+          aria-haspopup="dialog">
+          <svg class="icon h-5 w-5" aria-hidden="true">
+            <use href="#i-cart" />
+          </svg>
+          <span id="cartBadge" class="cart-badge" aria-live="polite" hidden>0</span>
+        </button>
+
+        <a href="#reserve" class="btn-gold hidden !py-2.5 !px-5 text-sm md:inline-flex" data-i18n="nav.reserve">Reserve
+          a Table</a>
+
+        <button id="mobileToggle" type="button" class="icon-btn lg:hidden" aria-label="Open menu" aria-expanded="false"
+          aria-controls="mobileMenu" data-i18n-aria="nav.openMenu">
+          <svg class="icon h-5 w-5" aria-hidden="true">
+            <use href="#i-menu" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div id="mobileMenu" class="mobile-menu lg:hidden" aria-hidden="true">
+    <nav class="mx-auto flex max-w-7xl flex-col gap-1 px-6 pb-8 pt-28" aria-label="Mobile">
+      <a href="#home" class="mobile-link" data-i18n="nav.home">Home</a>
+      <a href="#menu" class="mobile-link" data-i18n="nav.menu">Menu</a>
+      <a href="#story" class="mobile-link" data-i18n="nav.story">Our Story</a>
+      <a href="#reviews" class="mobile-link" data-i18n="nav.reviews">Reviews</a>
+      <a href="#contact" class="mobile-link" data-i18n="nav.contact">Contact</a>
+      <button id="mobileThemeBtn" type="button" class="mobile-theme-btn mt-6" aria-label="Switch to light mode">
+        <svg class="icon h-5 w-5 text-gold" aria-hidden="true">
+          <use href="#i-sun" />
+        </svg>
+        <span id="mobileThemeLabel">Light Mode</span>
+      </button>
+      <a href="#reserve" class="btn-gold mt-4 w-full" data-i18n="nav.reserve">Reserve a Table</a>
+    </nav>
+  </div>
+
+  <main>
+
+    <section id="home" class="relative flex min-h-[100svh] items-center overflow-hidden">
+      <img src="https://images.unsplash.com/photo-1512152272829-e3139592d56f?auto=format&fit=crop&w=1920&q=80" alt=""
+        role="presentation" fetchpriority="high" decoding="async"
+        class="hero-img absolute inset-0 h-full w-full object-cover" onerror="auraImgFallback(this)">
+      <div class="absolute inset-0 hero-overlay" aria-hidden="true"></div>
+      <div class="absolute inset-0 hero-glow" aria-hidden="true"></div>
+
+      <div class="relative mx-auto w-full max-w-7xl px-4 pb-20 pt-32 sm:px-6 lg:px-8">
+        <div class="max-w-3xl">
+          <p class="hero-rise mb-5 inline-flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.3em] text-gold sm:text-sm"
+            style="--d:.1s">
+            <span class="h-px w-10 bg-gold/70" aria-hidden="true"></span>
+            <span data-i18n="hero.tagline">Gourmet Burgers · Flame Grill</span>
+          </p>
+          <h1 class="hero-rise font-display text-5xl font-extrabold leading-[1.08] sm:text-6xl lg:text-7xl"
+            style="--d:.25s">
+            <span data-i18n="hero.title1" class="block">Where Fire</span>
+            <span data-i18n="hero.title2" class="block shimmer-text">Meets Finesse</span>
+          </h1>
+          <div class="hero-rise mt-10 flex flex-col gap-4 sm:flex-row" style="--d:.45s">
+            <a href="#menu" class="btn-gold">
+              <span data-i18n="hero.ctaMenu">Explore Menu</span>
+              <svg class="icon flip-rtl h-5 w-5" aria-hidden="true">
+                <use href="#i-arrow" />
+              </svg>
+            </a>
+            <a href="#reserve" class="btn-outline" data-i18n="hero.ctaBook">Book a Table</a>
+          </div>
+        </div>
+      </div>
+
+      <a href="#signature" class="scroll-hint" aria-label="Scroll down" data-i18n-aria="hero.scroll">
+        <span class="scroll-hint-dot"></span>
+      </a>
+    </section>
+
+    <section id="signature" class="relative scroll-mt-20 bg-obsidian py-20 sm:py-28">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <header class="section-head reveal">
+          <p class="eyebrow" data-i18n="sig.eyebrow">The House Icons</p>
+          <h2 class="section-title" data-i18n="sig.title">Signature Dishes</h2>
+          <span class="gold-rule" aria-hidden="true"></span>
+          <p class="section-sub" data-i18n="sig.subtitle">Our Top Three Signature Dishes</p>
+        </header>
+        <div id="signatureGrid" class="mx-auto mt-10 grid max-w-5xl gap-5 sm:mt-12 md:grid-cols-3 lg:gap-6" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <section id="menu" class="relative scroll-mt-20 bg-surface/60 py-20 sm:py-28">
+      <div class="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-gold/40 to-transparent"
+        aria-hidden="true"></div>
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <header class="section-head reveal">
+          <p class="eyebrow" data-i18n="menu.eyebrow">From Fire To Table</p>
+          <h2 class="section-title" data-i18n="menu.title">The Menu</h2>
+          <span class="gold-rule" aria-hidden="true"></span>
+          <p class="section-sub" data-i18n="menu.subtitle">Seasonal produce, premium cuts and a flame that never rests.
+          </p>
+        </header>
+
+        <div class="reveal mt-10 flex items-center justify-between gap-3 sm:mt-12">
+          <div class="-mx-4 min-w-0 flex-1 overflow-x-auto px-4 no-scrollbar sm:mx-0 sm:px-0">
+            <div id="filterTabs" role="tablist" aria-label="Menu categories"
+              class="flex w-max items-center gap-2 sm:w-full sm:flex-wrap sm:justify-center">
+              <button role="tab" type="button" class="tab is-active" data-filter="all" aria-selected="true"
+                data-i18n="cat.all">All</button>
+              <button role="tab" type="button" class="tab" data-filter="starters" aria-selected="false"
+                data-i18n="cat.starters">Starters</button>
+              <button role="tab" type="button" class="tab" data-filter="burgers" aria-selected="false"
+                data-i18n="cat.burgers">Burgers</button>
+              <button role="tab" type="button" class="tab" data-filter="grill" aria-selected="false"
+                data-i18n="cat.grill">Flame Grill</button>
+              <button role="tab" type="button" class="tab" data-filter="drinks" aria-selected="false"
+                data-i18n="cat.drinks">Drinks</button>
+              <button role="tab" type="button" class="tab" data-filter="desserts" aria-selected="false"
+                data-i18n="cat.desserts">Desserts</button>
+            </div>
+          </div>
+
+          <div id="viewSwitcher" class="view-switcher shrink-0" role="group" aria-label="Menu layout"
+            data-i18n-aria="menu.viewLabel">
+            <button type="button" class="view-btn is-active" data-view="grid" aria-pressed="true"
+              aria-label="Grid view" data-i18n-aria="menu.viewGrid">
+              <svg class="icon h-4 w-4" aria-hidden="true">
+                <use href="#i-grid" />
+              </svg>
+            </button>
+            <button type="button" class="view-btn" data-view="list" aria-pressed="false"
+              aria-label="List view" data-i18n-aria="menu.viewList">
+              <svg class="icon h-4 w-4" aria-hidden="true">
+                <use href="#i-list" />
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <div id="menuGrid" class="mt-8 grid grid-cols-2 gap-3 sm:mt-10 sm:gap-5 md:grid-cols-3 lg:grid-cols-4" role="tabpanel" aria-live="polite">
+        </div>
+        <p id="menuEmpty" class="mt-10 hidden text-center text-mute" data-i18n="menu.empty">Nothing here yet — check
+          back soon.</p>
+      </div>
+    </section>
+
+    <section id="story" class="relative scroll-mt-20 overflow-hidden bg-obsidian py-20 sm:py-28">
+      <div
+        class="pointer-events-none absolute -top-40 start-[-10rem] h-[28rem] w-[28rem] rounded-full bg-gold/[0.06] blur-3xl"
+        aria-hidden="true"></div>
+      <div class="mx-auto grid max-w-7xl items-center gap-14 px-4 sm:px-6 lg:grid-cols-2 lg:gap-20 lg:px-8">
+
+        <div class="reveal relative mx-auto w-full max-w-lg lg:max-w-none">
+          <div class="story-frame rounded-2xl overflow-hidden border border-[#D4AF37]/30 shadow-2xl">
+            <img src="https://images.unsplash.com/photo-1558030006-450675393462?auto=format&fit=crop&w=1000&q=80" alt=""
+              data-i18n-alt="story.imgAlt" loading="lazy" decoding="async"
+              class="block aspect-[4/5] w-full object-cover" onerror="auraImgFallback(this)">
+          </div>
+        </div>
+
+        <div>
+          <header class="reveal">
+            <p class="eyebrow" data-i18n="story.eyebrow">Our Story</p>
+            <h2 class="section-title !text-start" data-i18n="story.title">Why AURA</h2>
+            <span class="gold-rule !mx-0 mt-5" aria-hidden="true"></span>
+          </header>
+          <p class="reveal mt-6 text-lg leading-relaxed text-ink/80" data-i18n="story.p1">AURA began with one obsession:
+            a burger worthy of a tasting menu. We dry-age our beef in-house, grill it over live charcoal, and finish
+            every plate with sauces made from scratch at dawn.</p>
+          <p class="reveal mt-4 leading-relaxed text-mute" data-i18n="story.p2">No shortcuts, no freezers, no compromise
+            — just fire, patience and craft, served in a room made for lingering.</p>
+
+          <ul class="mt-8 space-y-5">
+            <li class="reveal pillar">
+              <span class="pillar-icon"><svg class="icon h-6 w-6" aria-hidden="true">
+                  <use href="#i-clock" />
+                </svg></span>
+              <div>
+                <h3 class="pillar-title" data-i18n="story.aged.title">Dry-Aged In House</h3>
+                <p class="pillar-text" data-i18n="story.aged.text">Premium beef rests for up to 45 days, deepening
+                  flavour and tenderness.</p>
+              </div>
+            </li>
+            <li class="reveal pillar">
+              <span class="pillar-icon"><svg class="icon h-6 w-6" aria-hidden="true">
+                  <use href="#i-flame" />
+                </svg></span>
+              <div>
+                <h3 class="pillar-title" data-i18n="story.flame.title">Live-Flame Grilling</h3>
+                <p class="pillar-text" data-i18n="story.flame.text">Real charcoal and mesquite for a smoky crust that
+                  gas can never give.</p>
+              </div>
+            </li>
+            <li class="reveal pillar">
+              <span class="pillar-icon"><svg class="icon h-6 w-6" aria-hidden="true">
+                  <use href="#i-drop" />
+                </svg></span>
+              <div>
+                <h3 class="pillar-title" data-i18n="story.sauce.title">Handcrafted Sauces</h3>
+                <p class="pillar-text" data-i18n="story.sauce.text">Aioli, jams and glazes made in small batches every
+                  single morning.</p>
+              </div>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="mx-auto mt-20 max-w-5xl px-4 sm:mt-28 sm:px-6 lg:px-8">
+        <dl class="grid grid-cols-1 gap-4 sm:grid-cols-3">
+          <div class="reveal stat-card" data-delay="0">
+            <dt class="order-2 mt-2 text-sm uppercase tracking-widest text-mute" data-i18n="stats.years">Years of Craft
+            </dt>
+            <dd class="stat-num font-display" dir="ltr"><span data-count="10" data-prefix="+" data-suffix="">+10</span>
+            </dd>
+          </div>
+          <div class="reveal stat-card" data-delay="120">
+            <dt class="order-2 mt-2 text-sm uppercase tracking-widest text-mute" data-i18n="stats.rating">Guest Rating
+            </dt>
+            <dd class="stat-num font-display" dir="ltr"><span data-count="4.9" data-decimals="1"
+                data-suffix="★">4.9★</span></dd>
+          </div>
+          <div class="reveal stat-card" data-delay="240">
+            <dt class="order-2 mt-2 text-sm uppercase tracking-widest text-mute" data-i18n="stats.fresh">Fresh Daily
+            </dt>
+            <dd class="stat-num font-display" dir="ltr"><span data-count="100" data-suffix="%">100%</span></dd>
+          </div>
+        </dl>
+      </div>
+    </section>
+
+    <section id="reserve" class="relative scroll-mt-20 bg-surface/60 py-20 sm:py-28">
+      <div class="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-gold/40 to-transparent"
+        aria-hidden="true"></div>
+      <div class="mx-auto grid max-w-7xl gap-12 px-4 sm:px-6 lg:grid-cols-5 lg:gap-16 lg:px-8">
+
+        <div class="reveal lg:col-span-2">
+          <p class="eyebrow" data-i18n="res.eyebrow">Reservations</p>
+          <h2 class="section-title !text-start" data-i18n="res.title">Reserve Your Table</h2>
+          <span class="gold-rule !mx-0 mt-5" aria-hidden="true"></span>
+          <p class="mt-6 leading-relaxed text-ink/80" data-i18n="res.subtitle">Join us for an evening beside the flame.
+            Tell us when, and we'll have the table — and the grill — ready.</p>
+          <ul class="mt-8 space-y-4 text-ink/80">
+            <li class="flex items-start gap-3"><svg class="icon mt-0.5 h-5 w-5 shrink-0 text-gold" aria-hidden="true">
+                <use href="#i-check" />
+              </svg><span data-i18n="res.perk1">Complimentary welcome drink for every guest</span></li>
+            <li class="flex items-start gap-3"><svg class="icon mt-0.5 h-5 w-5 shrink-0 text-gold" aria-hidden="true">
+                <use href="#i-check" />
+              </svg><span data-i18n="res.perk2">Chef's counter seats for groups of two</span></li>
+            <li class="flex items-start gap-3"><svg class="icon mt-0.5 h-5 w-5 shrink-0 text-gold" aria-hidden="true">
+                <use href="#i-check" />
+              </svg><span data-i18n="res.perk3">Private dining room for 8 or more guests</span></li>
+          </ul>
+          <a href="tel:+967772775347"
+            class="mt-8 inline-flex items-center gap-3 text-gold transition hover:text-gold-light">
+            <svg class="icon h-5 w-5" aria-hidden="true">
+              <use href="#i-phone" />
+            </svg>
+            <span dir="ltr" class="font-semibold tracking-wide">+967 772775347</span>
+          </a>
+        </div>
+
+        <form id="reserveForm" class="reveal lg:col-span-3 form-card" novalidate>
+          <div class="grid gap-5 sm:grid-cols-2">
+            <div class="sm:col-span-1">
+              <label for="resName" class="field-label" data-i18n="res.name">Full Name</label>
+              <input id="resName" name="name" type="text" autocomplete="name" class="field"
+                data-i18n-placeholder="res.namePh" placeholder="e.g. Omar Al-Hakimi">
+              <p class="field-error" data-error-for="name" role="alert"></p>
+            </div>
+            <div class="sm:col-span-1">
+              <label for="resPhone" class="field-label" data-i18n="res.phone">Phone Number</label>
+              <input id="resPhone" name="phone" type="tel" inputmode="tel" autocomplete="tel" dir="ltr"
+                class="field field-ltr" placeholder="+967 7XX XXX XXX">
+              <p class="field-error" data-error-for="phone" role="alert"></p>
+            </div>
+            <div>
+              <label for="resDate" class="field-label" data-i18n="res.date">Date</label>
+              <div class="relative">
+                <input id="resDate" name="date" type="date" dir="ltr" lang="en" class="field date-field pe-10">
+                <span id="resDateDisplay" class="date-display is-placeholder" aria-hidden="true">Select a date</span>
+                <svg class="icon pointer-events-none absolute end-3 top-1/2 h-4 w-4 -translate-y-1/2 text-gold"
+                  aria-hidden="true">
+                  <use href="#i-calendar" />
+                </svg>
+              </div>
+              <p class="field-error" data-error-for="date" role="alert"></p>
+            </div>
+            <div>
+              <label for="resTime" class="field-label" data-i18n="res.time">Time</label>
+              <div class="relative">
+                <select id="resTime" name="time" class="field appearance-none pe-10">
+                  <option value="" data-i18n="res.timePh">Select a time</option>
+                  <option value="12:00">12:00</option>
+                  <option value="13:00">13:00</option>
+                  <option value="14:00">14:00</option>
+                  <option value="15:00">15:00</option>
+                  <option value="16:00">16:00</option>
+                  <option value="17:00">17:00</option>
+                  <option value="18:00">18:00</option>
+                  <option value="19:00">19:00</option>
+                  <option value="20:00">20:00</option>
+                  <option value="21:00">21:00</option>
+                  <option value="22:00">22:00</option>
+                  <option value="23:00">23:00</option>
+                </select>
+                <svg class="icon pointer-events-none absolute end-3 top-1/2 h-4 w-4 -translate-y-1/2 text-gold"
+                  aria-hidden="true">
+                  <use href="#i-chevron" />
+                </svg>
+              </div>
+              <p class="field-error" data-error-for="time" role="alert"></p>
+            </div>
+            <div class="sm:col-span-2">
+              <label for="resGuests" class="field-label" data-i18n="res.guests">Number of Guests</label>
+              <div class="relative">
+                <select id="resGuests" name="guests" class="field appearance-none pe-10">
+                  <option value="1">1 Guest</option>
+                  <option value="2" selected>2 Guests</option>
+                  <option value="3">3 Guests</option>
+                  <option value="4">4 Guests</option>
+                  <option value="5">5 Guests</option>
+                  <option value="6">6 Guests</option>
+                  <option value="7">7 Guests</option>
+                  <option value="8">8 Guests</option>
+                  <option value="9">9 Guests</option>
+                  <option value="10+">10+ Guests</option>
+                </select>
+                <svg class="icon pointer-events-none absolute end-3 top-1/2 h-4 w-4 -translate-y-1/2 text-gold"
+                  aria-hidden="true">
+                  <use href="#i-chevron" />
+                </svg>
+              </div>
+              <p class="field-error" data-error-for="guests" role="alert"></p>
+            </div>
+            <div class="sm:col-span-2">
+              <label for="resNotes" class="field-label"><span data-i18n="res.notes">Special Notes</span> <span
+                  class="text-mute/70 font-normal" data-i18n="res.optional">(optional)</span></label>
+              <textarea id="resNotes" name="notes" rows="3" maxlength="300" class="field resize-none"
+                data-i18n-placeholder="res.notesPh"
+                placeholder="Allergies, celebrations, seating preferences…"></textarea>
+              <p class="field-error" data-error-for="notes" role="alert"></p>
+            </div>
+          </div>
+          <button type="submit" class="btn-gold mt-7 w-full" data-i18n="res.submit">Confirm Reservation</button>
+        </form>
+      </div>
+    </section>
+
+    <section id="reviews" class="relative scroll-mt-20 bg-obsidian py-20 sm:py-28">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <header class="section-head reveal">
+          <p class="eyebrow" data-i18n="rev.eyebrow">Kind Words</p>
+          <h2 class="section-title" data-i18n="rev.title">What Our Guests Say</h2>
+          <span class="gold-rule" aria-hidden="true"></span>
+        </header>
+
+        <div class="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          <figure class="reveal review-card" data-delay="0">
+            <div class="stars" role="img" aria-label="5 / 5"><svg class="h-4 w-4">
+                <use href="#i-star" />
+              </svg><svg class="h-4 w-4">
+                <use href="#i-star" />
+              </svg><svg class="h-4 w-4">
+                <use href="#i-star" />
+              </svg><svg class="h-4 w-4">
+                <use href="#i-star" />
+              </svg><svg class="h-4 w-4">
+                <use href="#i-star" />
+              </svg></div>
+            <blockquote class="mt-4 flex-1 leading-relaxed text-ink/80" data-i18n="review.1.text">The AURA Wagyu is the
+              best burger I have ever eaten, full stop. Juicy, smoky and perfectly balanced — I'm already planning my
+              next visit.</blockquote>
+            <figcaption class="mt-6 border-t border-gold-muted pt-4"><span class="block font-semibold text-ink"
+                data-i18n="review.1.name">Omar Al-Hakimi</span><span class="text-sm text-mute"
+                data-i18n="review.1.meta">Food blogger</span></figcaption>
+          </figure>
+          <figure class="reveal review-card" data-delay="100">
+            <div class="stars" role="img" aria-label="5 / 5"><svg class="h-4 w-4">
+                <use href="#i-star" />
+              </svg><svg class="h-4 w-4">
+                <use href="#i-star" />
+              </svg><svg class="h-4 w-4">
+                <use href="#i-star" />
+              </svg><svg class="h-4 w-4">
+                <use href="#i-star" />
+              </svg><svg class="h-4 w-4">
+                <use href="#i-star" />
+              </svg></div>
+            <blockquote class="mt-4 flex-1 leading-relaxed text-ink/80" data-i18n="review.2.text">We celebrated our
+              anniversary here. The ribeye was cooked to perfection and the service felt genuinely personal. Truly a
+              special evening.</blockquote>
+            <figcaption class="mt-6 border-t border-gold-muted pt-4"><span class="block font-semibold text-ink"
+                data-i18n="review.2.name">Layla Mansour</span><span class="text-sm text-mute"
+                data-i18n="review.2.meta">Anniversary dinner</span></figcaption>
+          </figure>
+          <figure class="reveal review-card" data-delay="200">
+            <div class="stars" role="img" aria-label="5 / 5"><svg class="h-4 w-4">
+                <use href="#i-star" />
+              </svg><svg class="h-4 w-4">
+                <use href="#i-star" />
+              </svg><svg class="h-4 w-4">
+                <use href="#i-star" />
+              </svg><svg class="h-4 w-4">
+                <use href="#i-star" />
+              </svg><svg class="h-4 w-4">
+                <use href="#i-star" />
+              </svg></div>
+            <blockquote class="mt-4 flex-1 leading-relaxed text-ink/80" data-i18n="review.3.text">Candlelight, live fire
+              and a truffle smash I still think about. It feels like fine dining without the stiffness. A rare find.
+            </blockquote>
+            <figcaption class="mt-6 border-t border-gold-muted pt-4"><span class="block font-semibold text-ink"
+                data-i18n="review.3.name">James Whitfield</span><span class="text-sm text-mute"
+                data-i18n="review.3.meta">Visiting from London</span></figcaption>
+          </figure>
+          <figure class="reveal review-card" data-delay="300">
+            <div class="stars" role="img" aria-label="5 / 5"><svg class="h-4 w-4">
+                <use href="#i-star" />
+              </svg><svg class="h-4 w-4">
+                <use href="#i-star" />
+              </svg><svg class="h-4 w-4">
+                <use href="#i-star" />
+              </svg><svg class="h-4 w-4">
+                <use href="#i-star" />
+              </svg><svg class="h-4 w-4">
+                <use href="#i-star" />
+              </svg></div>
+            <blockquote class="mt-4 flex-1 leading-relaxed text-ink/80" data-i18n="review.4.text">Ordered through
+              WhatsApp and it arrived hot and beautifully packed. The chocolate fondant with gold leaf is pure
+              indulgence.</blockquote>
+            <figcaption class="mt-6 border-t border-gold-muted pt-4"><span class="block font-semibold text-ink"
+                data-i18n="review.4.name">Noor Al-Saqqaf</span><span class="text-sm text-mute"
+                data-i18n="review.4.meta">Regular guest</span></figcaption>
+          </figure>
+        </div>
+
+        <header class="section-head reveal mt-24">
+          <p class="eyebrow" data-i18n="gal.eyebrow">The Ambiance</p>
+          <h2 class="section-title !text-3xl sm:!text-4xl" data-i18n="gal.title">An Evening at AURA</h2>
+          <span class="gold-rule" aria-hidden="true"></span>
+        </header>
+        <div class="mt-12 grid auto-rows-[10rem] grid-cols-2 gap-3 sm:auto-rows-[13rem] sm:gap-4 lg:grid-cols-4">
+          <figure class="reveal gallery-item col-span-2 row-span-2"><img
+              src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=1000&q=80" alt=""
+              data-i18n-alt="gal.1" loading="lazy" decoding="async" onerror="auraImgFallback(this)">
+            <figcaption data-i18n="gal.1">The main dining room</figcaption>
+          </figure>
+          <figure class="reveal gallery-item" data-delay="80"><img
+              src="https://images.unsplash.com/photo-1571091718767-18b5b1457add?auto=format&fit=crop&w=700&q=80" alt=""
+              data-i18n-alt="gal.2" loading="lazy" decoding="async" onerror="auraImgFallback(this)">
+            <figcaption data-i18n="gal.2">Stacked to order</figcaption>
+          </figure>
+          <figure class="reveal gallery-item" data-delay="160"><img
+              src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=700&q=80" alt=""
+              data-i18n-alt="gal.3" loading="lazy" decoding="async" onerror="auraImgFallback(this)">
+            <figcaption data-i18n="gal.3">Candlelit tables</figcaption>
+          </figure>
+          <figure class="reveal gallery-item" data-delay="80"><img
+              src="https://images.unsplash.com/photo-1558030006-450675393462?auto=format&fit=crop&w=700&q=80" alt=""
+              data-i18n-alt="gal.4" loading="lazy" decoding="async" onerror="auraImgFallback(this)">
+            <figcaption data-i18n="gal.4">Fire-seared perfection</figcaption>
+          </figure>
+          <figure class="reveal gallery-item row-span-2" data-delay="160"><img
+              src="https://images.unsplash.com/photo-1559339352-11d035aa65de?auto=format&fit=crop&w=700&q=80" alt=""
+              data-i18n-alt="gal.5" loading="lazy" decoding="async" onerror="auraImgFallback(this)">
+            <figcaption data-i18n="gal.5">The chef's bar</figcaption>
+          </figure>
+          <figure class="reveal gallery-item" data-delay="240"><img
+              src="https://images.unsplash.com/photo-1514933651103-005eec06c04b?auto=format&fit=crop&w=700&q=80" alt=""
+              data-i18n-alt="gal.6" loading="lazy" decoding="async" onerror="auraImgFallback(this)">
+            <figcaption data-i18n="gal.6">Warm, golden light</figcaption>
+          </figure>
+          <figure class="reveal gallery-item col-span-2 sm:col-span-1" data-delay="320"><img
+              src="https://images.unsplash.com/photo-1553979459-d2229ba7433b?auto=format&fit=crop&w=700&q=80" alt=""
+              data-i18n-alt="gal.7" loading="lazy" decoding="async" onerror="auraImgFallback(this)">
+            <figcaption data-i18n="gal.7">Handcrafted, every time</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="contact" class="relative scroll-mt-20 border-t border-gold-muted bg-surface pt-16">
+    <div class="mx-auto grid max-w-7xl gap-12 px-4 pb-14 sm:px-6 md:grid-cols-2 lg:grid-cols-4 lg:px-8">
+
+      <div>
+        <a href="#home" class="flex items-center gap-2.5" aria-label="AURA | أورا">
+          <svg class="h-10 w-10 text-gold" aria-hidden="true">
+            <use href="#i-emblem" />
+          </svg>
+          <span class="flex items-baseline gap-2"><span
+              class="brand-latin text-2xl font-bold tracking-[0.18em] shimmer-text">AURA</span><span
+              class="text-gold/60">|</span><span class="font-ar-brand text-xl font-bold">أورا</span></span>
+        </a>
+        <p class="mt-5 max-w-xs leading-relaxed text-mute" data-i18n="foot.about">A luxury gourmet burger and
+          flame-grill house. Dry-aged beef, live fire, and sauces made by hand.</p>
+        <div class="mt-6 flex gap-3">
+          <a href="#" class="social" aria-label="Instagram" rel="noopener"><svg class="icon h-5 w-5" aria-hidden="true">
+              <use href="#i-instagram" />
+            </svg></a>
+          <a href="#" class="social" aria-label="Facebook" rel="noopener"><svg class="icon h-5 w-5" aria-hidden="true">
+              <use href="#i-facebook" />
+            </svg></a>
+          <a href="#" class="social" aria-label="X" rel="noopener"><svg class="icon h-5 w-5" aria-hidden="true">
+              <use href="#i-x" />
+            </svg></a>
+          <a href="#" class="social" aria-label="TikTok" rel="noopener"><svg class="icon h-5 w-5" aria-hidden="true">
+              <use href="#i-tiktok" />
+            </svg></a>
+        </div>
+      </div>
+
+      <div>
+        <h3 class="foot-title" data-i18n="foot.hours">Opening Hours</h3>
+        <ul class="mt-5 space-y-3 text-mute">
+          <li class="flex items-start gap-3"><svg class="icon mt-0.5 h-5 w-5 shrink-0 text-gold" aria-hidden="true">
+              <use href="#i-clock" />
+            </svg>
+            <span><span class="block text-ink" data-i18n="foot.hours1">Sunday – Thursday</span><span dir="ltr"
+                class="inline-block">12:00 – 00:00</span></span>
+          </li>
+          <li class="flex items-start gap-3"><svg class="icon mt-0.5 h-5 w-5 shrink-0 text-gold" aria-hidden="true">
+              <use href="#i-clock" />
+            </svg>
+            <span><span class="block text-ink" data-i18n="foot.hours2">Friday – Saturday</span><span dir="ltr"
+                class="inline-block">12:00 – 01:00</span></span>
+          </li>
+        </ul>
+      </div>
+
+      <div>
+        <h3 class="foot-title" data-i18n="foot.contact">Get In Touch</h3>
+        <ul class="mt-5 space-y-3 text-mute">
+          <li class="flex items-start gap-3"><svg class="icon mt-0.5 h-5 w-5 shrink-0 text-gold" aria-hidden="true">
+              <use href="#i-pin" />
+            </svg><span data-i18n="foot.address">Hadda Street, Sana'a, Yemen</span></li>
+          <li class="flex items-center gap-3"><svg class="icon h-5 w-5 shrink-0 text-gold" aria-hidden="true">
+              <use href="#i-phone" />
+            </svg><a href="tel:+967772775347" dir="ltr" class="hover:text-gold">+967 772775347</a></li>
+          <li class="flex items-center gap-3"><svg class="icon h-5 w-5 shrink-0 text-gold" aria-hidden="true">
+              <use href="#i-mail" />
+            </svg><a href="mailto:hello@aura-restaurant.example" dir="ltr"
+              class="break-all hover:text-gold">hello@aura-restaurant.example</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3 class="foot-title" data-i18n="foot.find">Find Us</h3>
+        <a href="https://www.google.com/maps/search/?api=1&query=Hadda+Street+Sanaa" target="_blank" rel="noopener"
+          class="map-card group mt-5 block" aria-label="Open location in Google Maps" data-i18n-aria="foot.mapAria">
+          <svg viewBox="0 0 320 200" class="h-full w-full" role="img" aria-hidden="true"
+            preserveAspectRatio="xMidYMid slice">
+            <rect class="map-bg" width="320" height="200" fill="#101010" />
+            <g class="map-road-lg" stroke="#262626" stroke-width="10" fill="none" stroke-linecap="round">
+              <path d="M-10 150 L120 110 L210 130 L330 70" />
+              <path d="M60 -10 L90 80 L70 210" />
+              <path d="M200 -10 L180 90 L230 210" />
+              <path d="M-10 40 L330 30" />
+            </g>
+            <g class="map-road-sm" stroke="#1b1b1b" stroke-width="4" fill="none">
+              <path d="M-10 100 L330 120" />
+              <path d="M130 -10 L140 210" />
+              <path d="M270 -10 L260 210" />
+            </g>
+            <rect class="map-block" x="148" y="52" width="44" height="30" rx="4" fill="#161616" stroke="rgba(212,175,55,.18)" />
+            <rect class="map-block" x="20" y="62" width="34" height="24" rx="4" fill="#161616" />
+            <rect class="map-block" x="234" y="140" width="52" height="34" rx="4" fill="#161616" />
+            <circle cx="160" cy="98" r="30" fill="#D4AF37" opacity=".12" class="pin-pulse" />
+            <g transform="translate(160 98)">
+              <path d="M0 0c0 0-13-12-13-22a13 13 0 0 1 26 0C13-12 0 0 0 0z" fill="#D4AF37" />
+              <circle class="map-pin-core" cx="0" cy="-22" r="5" fill="#0A0A0A" />
+            </g>
+          </svg>
+          <span class="map-card-cta"><svg class="icon h-4 w-4" aria-hidden="true">
+              <use href="#i-pin" />
+            </svg><span data-i18n="foot.directions">Get Directions</span></span>
+        </a>
+      </div>
+    </div>
+
+    <div class="border-t border-divider py-6">
+      <div
+        class="mx-auto flex max-w-7xl flex-col items-center justify-between gap-2 px-4 text-sm text-mute sm:flex-row sm:px-6 lg:px-8">
+        <p>© <span id="year">2026</span> AURA | أورا. <span data-i18n="foot.rights">All rights reserved.</span></p>
+        <p class="flex items-center gap-2 text-mute/80"><svg class="icon h-4 w-4 text-gold" aria-hidden="true">
+            <use href="#i-flame" />
+          </svg><span data-i18n="foot.tagline">Crafted with fire & patience</span></p>
+      </div>
+    </div>
+  </footer>
+
+  <div id="cartBackdrop" class="backdrop" aria-hidden="true"></div>
+  <aside id="cartDrawer" class="drawer" role="dialog" aria-modal="true" aria-labelledby="cartTitle" aria-hidden="true"
+    tabindex="-1">
+    <div class="flex items-center justify-between border-b border-gold-muted px-5 py-4">
+      <div class="flex items-center gap-3">
+        <h2 id="cartTitle" class="font-display text-2xl font-bold" data-i18n="cart.title">Your Order</h2>
+        <span id="cartCountLabel" class="rounded-full bg-gold/10 px-2.5 py-0.5 text-xs font-semibold text-gold"></span>
+      </div>
+      <button id="cartClose" type="button" class="icon-btn" aria-label="Close" data-i18n-aria="cart.close"><svg
+          class="icon h-5 w-5" aria-hidden="true">
+          <use href="#i-close" />
+        </svg></button>
+    </div>
+
+    <div id="cartBody" class="flex-1 overflow-y-auto px-5 py-4"></div>
+
+    <div id="cartFooter" class="border-t border-gold-muted bg-surface px-5 py-5">
+      <dl class="space-y-2 text-sm">
+        <div class="flex justify-between text-mute">
+          <dt data-i18n="cart.subtotal">Subtotal</dt>
+          <dd id="cartSubtotal" class="text-ink">$0.00</dd>
+        </div>
+        <div class="flex justify-between text-mute">
+          <dt data-i18n="cart.service">Taxes &amp; Service</dt>
+          <dd class="text-gold" data-i18n="cart.included">Tax Included</dd>
+        </div>
+        <div class="flex items-baseline justify-between border-t border-divider pt-3 text-lg font-bold">
+          <dt data-i18n="cart.total">Total</dt>
+          <dd id="cartTotal" class="font-display text-2xl text-gold">$0.00</dd>
+        </div>
+      </dl>
+      <button id="whatsappBtn" type="button" class="btn-gold mt-5 w-full">
+        <svg class="icon h-5 w-5" aria-hidden="true">
+          <use href="#i-whatsapp" />
+        </svg>
+        <span data-i18n="cart.whatsapp">Order via WhatsApp</span>
+      </button>
+      <button id="clearCart" type="button" class="mt-3 w-full py-2 text-sm text-mute transition hover:text-ink"
+        data-i18n="cart.clear">Clear order</button>
+    </div>
+  </aside>
+
+  <div id="resModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="resModalTitle" aria-hidden="true"
+    tabindex="-1">
+    <div class="modal-panel">
+      <span
+        class="mx-auto flex h-16 w-16 items-center justify-center rounded-full border border-gold bg-gold/10 text-gold"><svg
+          class="icon h-8 w-8" aria-hidden="true">
+          <use href="#i-check" />
+        </svg></span>
+      <h2 id="resModalTitle" class="mt-5 text-center font-display text-3xl font-bold" data-i18n="modal.title">Table
+        Reserved</h2>
+      <p class="mt-2 text-center text-mute" data-i18n="modal.subtitle">Thank you — we look forward to hosting you.</p>
+      <dl id="resSummary"
+        class="mt-6 divide-y divide-divider rounded-xl border border-gold-muted bg-obsidian/60 text-sm"></dl>
+      <div class="mt-6 flex flex-col gap-3 sm:flex-row">
+        <button id="resWhatsapp" type="button" class="btn-outline flex-1"><svg class="icon h-5 w-5" aria-hidden="true">
+            <use href="#i-whatsapp" />
+          </svg><span data-i18n="modal.whatsapp">Send via WhatsApp</span></button>
+        <button id="resDone" type="button" class="btn-gold flex-1" data-i18n="modal.done">Done</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toastRegion" class="toast-region" aria-live="polite" aria-atomic="false"></div>
+
+  <noscript>
+    <p
+      style="position:fixed;bottom:0;inset-inline:0;background:#D4AF37;color:#0A0A0A;padding:.75rem;text-align:center;z-index:100">
+      Please enable JavaScript to browse the menu and place an order.</p>
+  </noscript>
+
+  <script src="js/menuData.js"></script>
+  <script src="js/i18n.js"></script>
+  <script src="js/app.js"></script>
+</body>
+
+</html>
