@@ -208,7 +208,7 @@ const MENU_LIST_CLS = 'mt-8 grid grid-cols-1 gap-3 sm:mt-10 sm:gap-4 lg:grid-col
     const next = view === 'list' ? 'list' : 'grid';
     if (next === state.view && !opts.force) return;
     state.view = next;
-    try { localStorage.setItem(VIEW_STORAGE_KEY, next); } catch (e) {  }
+    try { localStorage.setItem(VIEW_STORAGE_KEY, next); } catch (e) { }
     syncMenuGridLayout();
     if (state.items.length) renderMenu(opts.mode || 'filter');
   }
@@ -285,7 +285,7 @@ const MENU_LIST_CLS = 'mt-8 grid grid-cols-1 gap-3 sm:mt-10 sm:gap-4 lg:grid-col
   }
 
   function saveCart() {
-    try { localStorage.setItem(CART_STORAGE_KEY, JSON.stringify(state.cart)); } catch (e) {  }
+    try { localStorage.setItem(CART_STORAGE_KEY, JSON.stringify(state.cart)); } catch (e) { }
   }
 
   function sanitiseCart() {
@@ -524,7 +524,7 @@ const MENU_LIST_CLS = 'mt-8 grid grid-cols-1 gap-3 sm:mt-10 sm:gap-4 lg:grid-col
     const cs = $('meta[name="color-scheme"]');
     if (cs) cs.setAttribute('content', next);
     if (persist) {
-      try { localStorage.setItem(THEME_STORAGE_KEY, next); } catch (e) {  }
+      try { localStorage.setItem(THEME_STORAGE_KEY, next); } catch (e) { }
     }
     syncThemeUI();
   }
@@ -723,12 +723,24 @@ const MENU_LIST_CLS = 'mt-8 grid grid-cols-1 gap-3 sm:mt-10 sm:gap-4 lg:grid-col
 
   function makeReference() {
     const alphabet = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+    const maxValid = 256 - (256 % alphabet.length);
     let out = '';
-    const bytes = (window.crypto && crypto.getRandomValues) ? crypto.getRandomValues(new Uint8Array(6)) : Array.from({ length: 6 }, () => Math.floor(Math.random() * 256));
-    for (let i = 0; i < 6; i++) out += alphabet[bytes[i] % alphabet.length];
+
+    if (window.crypto && window.crypto.getRandomValues) {
+      const buf = new Uint8Array(1);
+      while (out.length < 6) {
+        window.crypto.getRandomValues(buf);
+        if (buf[0] < maxValid) {
+          out += alphabet[buf[0] % alphabet.length];
+        }
+      }
+    } else {
+      for (let i = 0; i < 6; i++) {
+        out += alphabet[Math.floor(Math.random() * alphabet.length)];
+      }
+    }
     return `AUR-${out}`;
   }
-
   function formatGuests(val) {
     const s = String(val);
     if (s === '10+') return t('guests.plus');
@@ -839,7 +851,7 @@ const MENU_LIST_CLS = 'mt-8 grid grid-cols-1 gap-3 sm:mt-10 sm:gap-4 lg:grid-col
     updateDateDisplay();
     dateInput.addEventListener('focus', refreshMinDate);
     dateInput.addEventListener('click', () => {
-      try { if (dateInput.showPicker) dateInput.showPicker(); } catch (err) {  }
+      try { if (dateInput.showPicker) dateInput.showPicker(); } catch (err) { }
     });
     dateInput.addEventListener('input', updateDateDisplay);
     dateInput.addEventListener('change', updateDateDisplay);
