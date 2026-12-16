@@ -1,4 +1,4 @@
-(function (global) {
+﻿(function (global) {
   'use strict';
 
   const STORAGE_KEY = 'aura_lang';
@@ -27,21 +27,13 @@
       'theme.toDark': 'Switch to dark mode',
       'theme.light': 'Light Mode',
       'theme.dark': 'Dark Mode',
-
-      'hero.tagline': 'Gourmet Burgers · Flame Grill',
       'hero.title1': 'Where Fire',
       'hero.title2': 'Meets Finesse',
       'hero.ctaMenu': 'Explore Menu',
       'hero.ctaBook': 'Book a Table',
       'hero.scroll': 'Scroll to signature dishes',
-
-      'sig.eyebrow': 'The House Icons',
       'sig.title': 'Signature Dishes',
-      'sig.subtitle': 'Our Top Three Signature Dishes',
-
-      'menu.eyebrow': 'From Fire To Table',
       'menu.title': 'The Menu',
-      'menu.subtitle': 'Premium cuts, seasonal produce and a flame that never rests.',
       'menu.empty': 'Nothing here yet — check back soon.',
       'menu.add': 'Add to Cart',
       'menu.addShort': 'Add',
@@ -66,8 +58,6 @@
       'tag.vegetarian': 'Vegetarian',
       'tag.halal': 'Halal',
       'tag.glutenfree': 'Gluten-free',
-
-      'story.eyebrow': 'Our Story',
       'story.title': 'Why AURA',
       'story.p1': 'AURA began with one obsession: a burger worthy of a tasting menu. We dry-age our beef in-house, grill it over live charcoal, and finish every plate with sauces made from scratch at dawn.',
       'story.p2': 'No shortcuts, no freezers, no compromise — just fire, patience and craft, served in a room made for lingering.',
@@ -81,10 +71,7 @@
       'stats.years': 'Years of Craft',
       'stats.rating': 'Guest Rating',
       'stats.fresh': 'Fresh Daily',
-
-      'res.eyebrow': 'Reservations',
       'res.title': 'Reserve Your Table',
-      'res.subtitle': "Join us for an evening beside the flame. Tell us when, and we'll have the table — and the grill — ready.",
       'res.perk1': 'Complimentary welcome drink for every guest',
       'res.perk2': "Chef's counter seats for parties of two",
       'res.perk3': 'Private dining room for 8 or more guests',
@@ -124,8 +111,6 @@
       'guests.count.few': '{n} Guests',
       'guests.count.many': '{n} Guests',
       'guests.plus': '10+ Guests',
-
-      'rev.eyebrow': 'Kind Words',
       'rev.title': 'What Our Guests Say',
       'review.1.text': "The AURA Wagyu is the best burger I have ever eaten, full stop. Juicy, smoky and perfectly balanced — I'm already planning my next visit.",
       'review.1.name': 'Omar Al-Hakimi',
@@ -139,8 +124,6 @@
       'review.4.text': 'Ordered through WhatsApp and it arrived hot and beautifully packed. The chocolate fondant with gold leaf is pure indulgence.',
       'review.4.name': 'Noor Al-Saqqaf',
       'review.4.meta': 'Regular guest',
-
-      'gal.eyebrow': 'The Ambiance',
       'gal.title': 'An Evening at AURA',
       'gal.1': 'The main dining room',
       'gal.2': 'Stacked to order',
@@ -216,21 +199,13 @@
       'theme.toDark': 'التبديل إلى الوضع الداكن',
       'theme.light': 'الوضع الفاتح',
       'theme.dark': 'الوضع الداكن',
-
-      'hero.tagline': 'برجر فاخر · شواء على اللهب',
       'hero.title1': 'حيث تلتقي النار',
       'hero.title2': 'بالأناقة',
       'hero.ctaMenu': 'استكشف القائمة',
       'hero.ctaBook': 'احجز طاولة',
       'hero.scroll': 'انتقل إلى الأطباق المميزة',
-
-      'sig.eyebrow': 'أبرز اختياراتنا',
       'sig.title': 'أطباقنا المميزة',
-      'sig.subtitle': 'أفضل ثلاثة أصناف لدينا',
-
-      'menu.eyebrow': 'من الشواية إلى مائدتك',
       'menu.title': 'قائمة الطعام',
-      'menu.subtitle': 'قطع لحم فاخرة، مكوّنات طازجة، ونكهة شواء لا تُنسى.',
       'menu.empty': 'لا توجد أصناف في هذا القسم حالياً.',
       'menu.add': 'أضف للسلة',
       'menu.addShort': 'أضف',
@@ -255,8 +230,6 @@
       'tag.vegetarian': 'نباتي',
       'tag.halal': 'حلال',
       'tag.glutenfree': 'خالٍ من الغلوتين',
-
-      'story.eyebrow': 'قصتنا',
       'story.title': 'لماذا أورا',
       'story.p1': 'وُلدت فكرة أورا من شغف واحد: تقديم برجر يرتقي إلى مستوى المطاعم الفاخرة. نعتّق لحومنا داخل مطبخنا، ونشويها على الفحم الطبيعي، ونكمّل كل طبق بصلصات نبتكرها طازجة كل صباح.',
       'story.p2': 'لا نستخدم اللحوم المجمّدة ولا نقبل بأنصاف الحلول — بل نمنح كل تفصيلة وقتها من اختيار القطعة وحتى التقديم، في أجواء دافئة وراقية.',
@@ -270,10 +243,7 @@
       'stats.years': 'سنوات من الخبرة',
       'stats.rating': 'تقييم الضيوف',
       'stats.fresh': 'طازج يومياً',
-
-      'res.eyebrow': 'الحجوزات',
       'res.title': 'احجز طاولتك',
-      'res.subtitle': 'استمتع بأمسية مميزة في أورا. اختر موعدك وسنكون على أتم الاستعداد لاستقبالك.',
       'res.perk1': 'مشروب ترحيبي مجاني لكل ضيف',
       'res.perk2': 'مقاعد مميزة على بار الشيف لشخصين',
       'res.perk3': 'قاعة طعام خاصة للمجموعات (٨ ضيوف فأكثر)',
@@ -314,8 +284,6 @@
       'guests.count.many': '{n} ضيفاً',
       'guests.count.other': '{n} ضيف',
       'guests.plus': '١٠+ ضيوف',
-
-      'rev.eyebrow': 'آراء الضيوف',
       'rev.title': 'ماذا يقول ضيوفنا',
       'review.1.text': 'برجر أورا واغيو هو أفضل برجر تذوقته على الإطلاق. طري، مدخّن، ونكهاته متوازنة بشكل رائع — بالتأكيد سأكرر الزيارة قريباً.',
       'review.1.name': 'عمر الحكيمي',
@@ -329,8 +297,6 @@
       'review.4.text': 'طلبت عبر واتساب ووصل الطلب ساخناً وبتغليف أنيق جداً. فوندان الشوكولاتة مع ورق الذهب تجربة لا تُقاوم.',
       'review.4.name': 'نور السقاف',
       'review.4.meta': 'ضيفة دائمة',
-
-      'gal.eyebrow': 'أجواء المطعم',
       'gal.title': 'أمسية في أورا',
       'gal.1': 'قاعة الطعام الرئيسية',
       'gal.2': 'يُحضَّر طازجاً عند الطلب',

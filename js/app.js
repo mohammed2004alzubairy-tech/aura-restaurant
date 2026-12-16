@@ -264,12 +264,38 @@ const MENU_LIST_CLS = 'mt-8 grid grid-cols-1 gap-3 sm:mt-10 sm:gap-4 lg:grid-col
     document.addEventListener('click', (e) => {
       const btn = e.target.closest('[data-add]');
       if (!btn) return;
+      flyToCart(btn);
       addToCart(btn.dataset.add);
       btn.classList.remove('is-added');
       void btn.offsetWidth;
       btn.classList.add('is-added');
       setTimeout(() => btn.classList.remove('is-added'), 700);
     });
+  }
+
+  function flyToCart(fromEl) {
+    const target = $('#cartBtn');
+    if (!target || !fromEl || reduceMotion || !fromEl.animate) return;
+    const a = fromEl.getBoundingClientRect();
+    const b = target.getBoundingClientRect();
+    const sx = a.left + a.width / 2, sy = a.top + a.height / 2;
+    const dx = (b.left + b.width / 2) - sx, dy = (b.top + b.height / 2) - sy;
+    const dot = document.createElement('span');
+    dot.className = 'fly-dot';
+    dot.innerHTML = icon('cart', 'h-4 w-4');
+    document.body.appendChild(dot);
+    const anim = dot.animate([
+      { transform: `translate(${sx}px, ${sy}px) scale(1)`, opacity: 1 },
+      { transform: `translate(${sx + dx * 0.5}px, ${sy + dy * 0.5 - 40}px) scale(.9)`, opacity: 1, offset: 0.5 },
+      { transform: `translate(${sx + dx}px, ${sy + dy}px) scale(.45)`, opacity: .7 }
+    ], { duration: 700, easing: 'cubic-bezier(.4,0,.2,1)' });
+    anim.onfinish = () => {
+      dot.remove();
+      target.classList.remove('cart-pulse');
+      void target.offsetWidth;
+      target.classList.add('cart-pulse');
+      setTimeout(() => target.classList.remove('cart-pulse'), 450);
+    };
   }
 
   function loadCart() {

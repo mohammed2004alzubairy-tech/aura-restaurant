@@ -29,7 +29,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="preconnect" href="https://images.unsplash.com" crossorigin>
   <link
-    href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
     rel="stylesheet">
 
   <script>
@@ -224,16 +224,16 @@ tailwind.config = {
     data-i18n="a11y.skip">Skip to menu</a>
 
   <header id="navbar" class="fixed inset-x-0 top-0 z-50 navbar-glass">
-    <div class="mx-auto flex h-[72px] max-w-7xl items-center justify-between gap-3 px-4 sm:px-6 lg:px-8">
+    <div class="mx-auto flex h-[72px] max-w-7xl items-center justify-between gap-1.5 px-3 sm:gap-3 sm:px-6 lg:px-8">
 
-      <a href="#home" class="group flex items-center gap-2.5" aria-label="AURA | أورا">
+      <a href="#home" class="group flex min-w-0 items-center gap-2 sm:gap-2.5" aria-label="AURA | أورا">
         <svg class="h-9 w-9 text-gold transition-transform duration-500 group-hover:rotate-[20deg]" aria-hidden="true">
           <use href="#i-emblem" />
         </svg>
-        <span class="flex items-baseline gap-2 leading-none">
-          <span class="brand-latin text-2xl font-bold tracking-[0.18em] shimmer-text">AURA</span>
-          <span class="text-gold/60" aria-hidden="true">|</span>
-          <span class="font-ar-brand text-xl font-bold text-ink">أورا</span>
+        <span class="flex items-baseline gap-1.5 leading-none sm:gap-2">
+          <span class="brand-latin text-lg font-bold tracking-[0.12em] shimmer-text sm:text-2xl sm:tracking-[0.18em]">AURA</span>
+          <span class="hidden text-gold/60 sm:inline" aria-hidden="true">|</span>
+          <span class="font-ar-brand hidden text-xl font-bold text-ink sm:inline">أورا</span>
         </span>
       </a>
 
@@ -245,14 +245,14 @@ tailwind.config = {
         <a href="#contact" class="nav-link" data-nav="contact" data-i18n="nav.contact">Contact</a>
       </nav>
 
-      <div class="flex items-center gap-2 sm:gap-3">
+      <div class="flex shrink-0 items-center gap-1 sm:gap-3">
         <button id="themeBtn" type="button" class="icon-btn" aria-label="Switch to light mode">
           <svg class="icon h-[18px] w-[18px]" aria-hidden="true">
             <use href="#i-sun" />
           </svg>
         </button>
 
-        <button id="langBtn" type="button" class="icon-btn gap-1.5 px-3 text-sm font-semibold"
+        <button id="langBtn" type="button" class="icon-btn gap-1 px-2 text-xs font-semibold sm:gap-1.5 sm:px-3 sm:text-sm"
           aria-label="Switch language">
           <svg class="icon h-[18px] w-[18px]" aria-hidden="true">
             <use href="#i-globe" />
@@ -309,11 +309,6 @@ tailwind.config = {
 
       <div class="relative mx-auto w-full max-w-7xl px-4 pb-20 pt-32 sm:px-6 lg:px-8">
         <div class="max-w-3xl">
-          <p class="hero-rise mb-5 inline-flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.3em] text-gold sm:text-sm"
-            style="--d:.1s">
-            <span class="h-px w-10 bg-gold/70" aria-hidden="true"></span>
-            <span data-i18n="hero.tagline">Gourmet Burgers · Flame Grill</span>
-          </p>
           <h1 class="hero-rise font-display text-5xl font-extrabold leading-[1.08] sm:text-6xl lg:text-7xl"
             style="--d:.25s">
             <span data-i18n="hero.title1" class="block">Where Fire</span>
@@ -322,9 +317,6 @@ tailwind.config = {
           <div class="hero-rise mt-10 flex flex-col gap-4 sm:flex-row" style="--d:.45s">
             <a href="#menu" class="btn-gold">
               <span data-i18n="hero.ctaMenu">Explore Menu</span>
-              <svg class="icon flip-rtl h-5 w-5" aria-hidden="true">
-                <use href="#i-arrow" />
-              </svg>
             </a>
             <a href="#reserve" class="btn-outline" data-i18n="hero.ctaBook">Book a Table</a>
           </div>
@@ -339,10 +331,8 @@ tailwind.config = {
     <section id="signature" class="relative scroll-mt-20 bg-obsidian py-20 sm:py-28">
       <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <header class="section-head reveal">
-          <p class="eyebrow" data-i18n="sig.eyebrow">The House Icons</p>
           <h2 class="section-title" data-i18n="sig.title">Signature Dishes</h2>
           <span class="gold-rule" aria-hidden="true"></span>
-          <p class="section-sub" data-i18n="sig.subtitle">Our Top Three Signature Dishes</p>
         </header>
         <div id="signatureGrid" class="mx-auto mt-10 grid max-w-5xl gap-5 sm:mt-12 md:grid-cols-3 lg:gap-6" aria-live="polite"></div>
       </div>
@@ -353,15 +343,28 @@ tailwind.config = {
         aria-hidden="true"></div>
       <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <header class="section-head reveal">
-          <p class="eyebrow" data-i18n="menu.eyebrow">From Fire To Table</p>
           <h2 class="section-title" data-i18n="menu.title">The Menu</h2>
           <span class="gold-rule" aria-hidden="true"></span>
-          <p class="section-sub" data-i18n="menu.subtitle">Seasonal produce, premium cuts and a flame that never rests.
-          </p>
         </header>
 
-        <div class="reveal mt-10 flex items-center justify-between gap-3 sm:mt-12">
-          <div class="-mx-4 min-w-0 flex-1 overflow-x-auto px-4 no-scrollbar sm:mx-0 sm:px-0">
+        <div class="reveal mt-10 flex flex-col gap-3 sm:mt-12 md:flex-row md:items-center md:justify-between">
+          <div id="viewSwitcher" class="view-switcher shrink-0 self-end" role="group" aria-label="Menu layout"
+            data-i18n-aria="menu.viewLabel">
+            <button type="button" class="view-btn is-active" data-view="grid" aria-pressed="true"
+              aria-label="Grid view" data-i18n-aria="menu.viewGrid">
+              <svg class="icon h-4 w-4" aria-hidden="true">
+                <use href="#i-grid" />
+              </svg>
+            </button>
+            <button type="button" class="view-btn" data-view="list" aria-pressed="false"
+              aria-label="List view" data-i18n-aria="menu.viewList">
+              <svg class="icon h-4 w-4" aria-hidden="true">
+                <use href="#i-list" />
+              </svg>
+            </button>
+          </div>
+
+          <div class="-mx-4 min-w-0 overflow-x-auto px-4 no-scrollbar sm:mx-0 sm:px-0 md:flex-1">
             <div id="filterTabs" role="tablist" aria-label="Menu categories"
               class="flex w-max items-center gap-2 sm:w-full sm:flex-wrap sm:justify-center">
               <button role="tab" type="button" class="tab is-active" data-filter="all" aria-selected="true"
@@ -377,22 +380,6 @@ tailwind.config = {
               <button role="tab" type="button" class="tab" data-filter="desserts" aria-selected="false"
                 data-i18n="cat.desserts">Desserts</button>
             </div>
-          </div>
-
-          <div id="viewSwitcher" class="view-switcher shrink-0" role="group" aria-label="Menu layout"
-            data-i18n-aria="menu.viewLabel">
-            <button type="button" class="view-btn is-active" data-view="grid" aria-pressed="true"
-              aria-label="Grid view" data-i18n-aria="menu.viewGrid">
-              <svg class="icon h-4 w-4" aria-hidden="true">
-                <use href="#i-grid" />
-              </svg>
-            </button>
-            <button type="button" class="view-btn" data-view="list" aria-pressed="false"
-              aria-label="List view" data-i18n-aria="menu.viewList">
-              <svg class="icon h-4 w-4" aria-hidden="true">
-                <use href="#i-list" />
-              </svg>
-            </button>
           </div>
         </div>
 
@@ -419,7 +406,6 @@ tailwind.config = {
 
         <div>
           <header class="reveal">
-            <p class="eyebrow" data-i18n="story.eyebrow">Our Story</p>
             <h2 class="section-title !text-start" data-i18n="story.title">Why AURA</h2>
             <span class="gold-rule !mx-0 mt-5" aria-hidden="true"></span>
           </header>
@@ -465,23 +451,23 @@ tailwind.config = {
       </div>
 
       <div class="mx-auto mt-20 max-w-5xl px-4 sm:mt-28 sm:px-6 lg:px-8">
-        <dl class="grid grid-cols-1 gap-4 sm:grid-cols-3">
-          <div class="reveal stat-card" data-delay="0">
-            <dt class="order-2 mt-2 text-sm uppercase tracking-widest text-mute" data-i18n="stats.years">Years of Craft
+        <dl class="grid grid-cols-3 gap-2 sm:gap-6">
+          <div class="reveal stat-card !p-2.5 sm:!p-6" data-delay="0">
+            <dt class="order-2 mt-1.5 text-center text-[10px] uppercase leading-tight tracking-wide text-mute sm:mt-2 sm:text-xs sm:tracking-widest" data-i18n="stats.years">Years of Craft
             </dt>
-            <dd class="stat-num font-display" dir="ltr"><span data-count="10" data-prefix="+" data-suffix="">+10</span>
+            <dd class="stat-num font-display !text-xl sm:!text-4xl" dir="ltr"><span data-count="10" data-prefix="+" data-suffix="">+10</span>
             </dd>
           </div>
-          <div class="reveal stat-card" data-delay="120">
-            <dt class="order-2 mt-2 text-sm uppercase tracking-widest text-mute" data-i18n="stats.rating">Guest Rating
+          <div class="reveal stat-card !p-2.5 sm:!p-6" data-delay="120">
+            <dt class="order-2 mt-1.5 text-center text-[10px] uppercase leading-tight tracking-wide text-mute sm:mt-2 sm:text-xs sm:tracking-widest" data-i18n="stats.rating">Guest Rating
             </dt>
-            <dd class="stat-num font-display" dir="ltr"><span data-count="4.9" data-decimals="1"
+            <dd class="stat-num font-display !text-xl sm:!text-4xl" dir="ltr"><span data-count="4.9" data-decimals="1"
                 data-suffix="★">4.9★</span></dd>
           </div>
-          <div class="reveal stat-card" data-delay="240">
-            <dt class="order-2 mt-2 text-sm uppercase tracking-widest text-mute" data-i18n="stats.fresh">Fresh Daily
+          <div class="reveal stat-card !p-2.5 sm:!p-6" data-delay="240">
+            <dt class="order-2 mt-1.5 text-center text-[10px] uppercase leading-tight tracking-wide text-mute sm:mt-2 sm:text-xs sm:tracking-widest" data-i18n="stats.fresh">Fresh Daily
             </dt>
-            <dd class="stat-num font-display" dir="ltr"><span data-count="100" data-suffix="%">100%</span></dd>
+            <dd class="stat-num font-display !text-xl sm:!text-4xl" dir="ltr"><span data-count="100" data-suffix="%">100%</span></dd>
           </div>
         </dl>
       </div>
@@ -493,11 +479,8 @@ tailwind.config = {
       <div class="mx-auto grid max-w-7xl gap-12 px-4 sm:px-6 lg:grid-cols-5 lg:gap-16 lg:px-8">
 
         <div class="reveal lg:col-span-2">
-          <p class="eyebrow" data-i18n="res.eyebrow">Reservations</p>
           <h2 class="section-title !text-start" data-i18n="res.title">Reserve Your Table</h2>
           <span class="gold-rule !mx-0 mt-5" aria-hidden="true"></span>
-          <p class="mt-6 leading-relaxed text-ink/80" data-i18n="res.subtitle">Join us for an evening beside the flame.
-            Tell us when, and we'll have the table — and the grill — ready.</p>
           <ul class="mt-8 space-y-4 text-ink/80">
             <li class="flex items-start gap-3"><svg class="icon mt-0.5 h-5 w-5 shrink-0 text-gold" aria-hidden="true">
                 <use href="#i-check" />
@@ -608,7 +591,6 @@ tailwind.config = {
     <section id="reviews" class="relative scroll-mt-20 bg-obsidian py-20 sm:py-28">
       <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <header class="section-head reveal">
-          <p class="eyebrow" data-i18n="rev.eyebrow">Kind Words</p>
           <h2 class="section-title" data-i18n="rev.title">What Our Guests Say</h2>
           <span class="gold-rule" aria-hidden="true"></span>
         </header>
@@ -693,7 +675,6 @@ tailwind.config = {
         </div>
 
         <header class="section-head reveal mt-24">
-          <p class="eyebrow" data-i18n="gal.eyebrow">The Ambiance</p>
           <h2 class="section-title !text-3xl sm:!text-4xl" data-i18n="gal.title">An Evening at AURA</h2>
           <span class="gold-rule" aria-hidden="true"></span>
         </header>
@@ -797,8 +778,8 @@ tailwind.config = {
             </svg><a href="tel:+967772775347" dir="ltr" class="hover:text-gold">+967 772775347</a></li>
           <li class="flex items-center gap-3"><svg class="icon h-5 w-5 shrink-0 text-gold" aria-hidden="true">
               <use href="#i-mail" />
-            </svg><a href="mailto:hello@aura-restaurant.example" dir="ltr"
-              class="break-all hover:text-gold">hello@aura-restaurant.example</a></li>
+            </svg><a href="mailto:mohammed.2004.alzubary@gmail.com" dir="ltr"
+              class="break-all hover:text-gold">mohammed.2004.alzubary@gmail.com</a></li>
         </ul>
       </div>
 
