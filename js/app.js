@@ -648,36 +648,6 @@ const MENU_LIST_CLS = 'mt-8 grid grid-cols-1 gap-3 sm:mt-10 sm:gap-4 lg:grid-col
     observeReveals();
   }
 
-  function formatCount(el, value) {
-    const decimals = Number(el.dataset.decimals || 0);
-    return `${el.dataset.prefix || ''}${value.toFixed(decimals)}${el.dataset.suffix || ''}`;
-  }
-
-  function initCounters() {
-    const els = $$('[data-count]');
-    const run = (el) => {
-      const target = Number(el.dataset.count);
-      if (reduceMotion) { el.textContent = formatCount(el, target); return; }
-      const duration = 1600;
-      const start = performance.now();
-      const tick = (now) => {
-        const p = Math.min((now - start) / duration, 1);
-        el.textContent = formatCount(el, target * (1 - Math.pow(1 - p, 3)));
-        if (p < 1) requestAnimationFrame(tick);
-      };
-      requestAnimationFrame(tick);
-    };
-    if (!('IntersectionObserver' in window)) { els.forEach((el) => { el.textContent = formatCount(el, Number(el.dataset.count)); }); return; }
-    const io = new IntersectionObserver((entries) => {
-      entries.forEach((entry) => {
-        if (!entry.isIntersecting) return;
-        run(entry.target);
-        io.unobserve(entry.target);
-      });
-    }, { threshold: 0.6 });
-    els.forEach((el) => io.observe(el));
-  }
-
   function readForm() {
     const f = $('#reserveForm');
     return {
@@ -928,6 +898,218 @@ const MENU_LIST_CLS = 'mt-8 grid grid-cols-1 gap-3 sm:mt-10 sm:gap-4 lg:grid-col
     });
   }
 
+  const REVIEWS_KEY = 'aura_reviews_v1';
+  const MAX_USER_REVIEWS = 50;
+  const REVIEW_SEED = {
+    dist: [0, 1, 2, 15, 110]
+  };
+  const rv = { list: [], rating: 0, errors: {} };
+
+  const fmtNum = (v) => {
+    const s = String(v);
+    return I18n.isRTL ? toArabicDigits(s).replace('.', '٫') : s;
+  };
+
+  function loadUserReviews() {
+    try {
+      const raw = JSON.parse(localStorage.getItem(REVIEWS_KEY) || '[]');
+      if (!Array.isArray(raw)) return [];
+      return raw
+        .map((r) => ({
+          id: String((r && r.id) || ''),
+          name: String((r && r.name) || '').slice(0, 40),
+          rating: Math.round(Number(r && r.rating)),
+          text: String((r && r.text) || '').slice(0, 400),
+          date: String((r && r.date) || '')
+        }))
+        .filter((r) => r.name && r.text && r.rating >= 1 && r.rating <= 5)
+        .slice(-MAX_USER_REVIEWS);
+    } catch (e) {
+      return [];
+    }
+  }
+
+  function saveUserReviews() {
+    try { localStorage.setItem(REVIEWS_KEY, JSON.stringify(rv.list)); } catch (e) { }
+  }
+
+  function renderRatings() {
+    const dist = REVIEW_SEED.dist.slice();
+    rv.list.forEach((r) => { dist[r.rating - 1] += 1; });
+    const total = dist.reduce((a, b) => a + b, 0);
+    const avg = dist.reduce((sum, c, i) => sum + c * (i + 1), 0) / total;
+    const labelKey = avg >= 4.5 ? 'rv.l5' : avg >= 3.5 ? 'rv.l4' : avg >= 2.5 ? 'rv.l3' : avg >= 1.5 ? 'rv.l2' : 'rv.l1';
+
+    $('#ratingScore').textContent = fmtNum(avg.toFixed(1));
+    $('#ratingLabel').textContent = t(labelKey);
+    const totalText = I18n.plural('rv.total', total);
+    $('#ratingTotal').textContent = I18n.isRTL ? toArabicDigits(totalText) : totalText;
+    $$('#ratingStars svg').forEach((s, i) => s.classList.toggle('is-off', i >= Math.round(avg)));
+
+    for (let s = 5; s >= 1; s--) {
+      const c = dist[s - 1];
+      $(`[data-fill="${s}"]`).style.width = `${(c / total * 100).toFixed(1)}%`;
+      $(`[data-count-for="${s}"]`).textContent = fmtNum(c);
+    }
+  }
+
+  function userReviewCard(r, fresh) {
+    const stars = [1, 2, 3, 4, 5]
+      .map((i) => `<svg class="h-4 w-4${i > r.rating ? ' is-off' : ''}"><use href="#i-star"/></svg>`)
+      .join('');
+    let when = '';
+    const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(r.date);
+    if (m) {
+      try {
+        const locale = I18n.lang === 'ar' ? 'ar-u-nu-latn' : 'en-US';
+        when = new Intl.DateTimeFormat(locale, { day: 'numeric', month: 'short', year: 'numeric' })
+          .format(new Date(Number(m[1]), Number(m[2]) - 1, Number(m[3])));
+      } catch (e) { when = r.date; }
+    }
+    return `
+      <figure class="review-card${fresh ? ' menu-enter' : ''}" data-user-review="${esc(r.id)}">
+        <div class="stars" role="img" aria-label="${esc(t('rv.starsAria', { n: r.rating }))}">${stars}</div>
+        <blockquote class="mt-4 flex-1 break-words leading-relaxed text-ink/80">${esc(r.text)}</blockquote>
+        <figcaption class="mt-6 border-t border-gold-muted pt-4">
+          <span class="block break-words font-semibold text-ink">${esc(r.name)}</span>
+          <span class="text-sm text-mute">${esc(when)}</span>
+        </figcaption>
+      </figure>`;
+  }
+
+  function renderUserReviews() {
+    const list = $('#reviewList');
+    if (!list) return;
+    $$('[data-user-review]', list).forEach((el) => el.remove());
+    list.insertAdjacentHTML('beforeend', rv.list.map((r) => userReviewCard(r, false)).join(''));
+  }
+
+  function renderReviews() {
+    renderRatings();
+    renderUserReviews();
+    syncPickLabels();
+    Object.entries(rv.errors).forEach(([field, key]) => {
+      const slot = $(`[data-rv-error="${field}"]`);
+      if (slot) slot.textContent = t(key);
+    });
+  }
+
+  function syncPickLabels() {
+    $$('#reviewPick button').forEach((b) => b.setAttribute('aria-label', t('rv.starsAria', { n: b.dataset.val })));
+  }
+
+  function setPick(n) {
+    rv.rating = n;
+    $$('#reviewPick button').forEach((b) => {
+      const v = Number(b.dataset.val);
+      b.classList.toggle('is-on', v <= n);
+      b.setAttribute('aria-checked', String(v === n));
+      b.tabIndex = (n ? v === n : v === 1) ? 0 : -1;
+    });
+  }
+
+  function setRvError(field, key) {
+    if (key) rv.errors[field] = key; else delete rv.errors[field];
+    const slot = $(`[data-rv-error="${field}"]`);
+    if (slot) slot.textContent = key ? t(key) : '';
+    const input = field === 'name' ? $('#rvName') : field === 'text' ? $('#rvText') : null;
+    if (input) { if (key) input.setAttribute('aria-invalid', 'true'); else input.removeAttribute('aria-invalid'); }
+  }
+
+  function initReviews() {
+    const modal = $('#reviewModal');
+    const form = $('#reviewForm');
+    if (!modal || !form) return;
+
+    rv.list = loadUserReviews();
+    setPick(0);
+    renderReviews();
+    I18n.onChange(renderReviews);
+
+    const open = () => {
+      lastFocus = document.activeElement;
+      modal.classList.add('open');
+      modal.setAttribute('aria-hidden', 'false');
+      overlays.add('review');
+      syncBodyLock();
+      setTimeout(() => $('#rvName').focus({ preventScroll: true }), 60);
+    };
+    const close = () => {
+      if (!modal.classList.contains('open')) return;
+      modal.classList.remove('open');
+      modal.setAttribute('aria-hidden', 'true');
+      overlays.delete('review');
+      syncBodyLock();
+      if (lastFocus && lastFocus.focus) lastFocus.focus({ preventScroll: true });
+    };
+
+    $('#writeReview').addEventListener('click', open);
+    $('#reviewClose').addEventListener('click', close);
+    modal.addEventListener('click', (e) => { if (e.target === modal) close(); });
+    document.addEventListener('keydown', (e) => {
+      if (!modal.classList.contains('open')) return;
+      if (e.key === 'Escape') close(); else trapFocus(modal, e);
+    });
+
+    const pick = $('#reviewPick');
+    pick.addEventListener('click', (e) => {
+      const b = e.target.closest('button[data-val]');
+      if (!b) return;
+      setPick(Number(b.dataset.val));
+      setRvError('rating', '');
+    });
+    pick.addEventListener('keydown', (e) => {
+      const keys = ['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown'];
+      if (!keys.includes(e.key)) return;
+      e.preventDefault();
+      const forward = (e.key === 'ArrowRight' || e.key === 'ArrowDown') !== (I18n.isRTL && e.key.endsWith('t'));
+      const next = Math.min(5, Math.max(1, (rv.rating || 0) + (forward ? 1 : -1)));
+      setPick(next);
+      setRvError('rating', '');
+      const target = $(`#reviewPick button[data-val="${next}"]`);
+      if (target) target.focus();
+    });
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = form.elements.name.value.trim().replace(/\s+/g, ' ');
+      const text = form.elements.text.value.trim();
+      const errs = {
+        name: name.length < 2 ? 'rv.errName' : '',
+        rating: rv.rating ? '' : 'rv.errRating',
+        text: text.length < 5 ? 'rv.errText' : ''
+      };
+      Object.entries(errs).forEach(([f, k]) => setRvError(f, k));
+      const first = ['name', 'rating', 'text'].find((f) => errs[f]);
+      if (first) {
+        if (first === 'rating') { const b = $('#reviewPick button[tabindex="0"]'); if (b) b.focus(); }
+        else form.elements[first].focus();
+        return;
+      }
+
+      const review = {
+        id: Date.now().toString(36) + Math.random().toString(36).slice(2, 6),
+        name: name.slice(0, 40),
+        rating: rv.rating,
+        text: text.slice(0, 400),
+        date: todayISO()
+      };
+      rv.list.push(review);
+      if (rv.list.length > MAX_USER_REVIEWS) rv.list.shift();
+      saveUserReviews();
+      renderRatings();
+      renderUserReviews();
+
+      form.reset();
+      setPick(0);
+      rv.errors = {};
+      close();
+      toast(t('rv.thanks'));
+      const card = $(`[data-user-review="${CSS.escape(review.id)}"]`);
+      if (card) card.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'nearest' });
+    });
+  }
+
   function onLanguageChange() {
     renderSignature('static');
     renderMenu('static');
@@ -952,10 +1134,10 @@ const MENU_LIST_CLS = 'mt-8 grid grid-cols-1 gap-3 sm:mt-10 sm:gap-4 lg:grid-col
     initTheme();
     initNavigation();
     initReveal();
-    initCounters();
     initMenu();
     initCart();
     initReservation();
+    initReviews();
     I18n.onChange(onLanguageChange);
 
     try {

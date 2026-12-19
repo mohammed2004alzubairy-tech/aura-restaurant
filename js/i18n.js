@@ -1,4 +1,4 @@
-﻿(function (global) {
+(function (global) {
   'use strict';
 
   const STORAGE_KEY = 'aura_lang';
@@ -22,7 +22,7 @@
       'nav.openMenu': 'Open menu',
       'nav.closeMenu': 'Close menu',
       'nav.langLabel': 'Switch to Arabic',
-      
+
       'theme.toLight': 'Switch to light mode',
       'theme.toDark': 'Switch to dark mode',
       'theme.light': 'Light Mode',
@@ -68,15 +68,12 @@
       'story.sauce.title': 'Handcrafted Sauces',
       'story.sauce.text': 'Aioli, jams and glazes made in small batches every single morning.',
       'story.imgAlt': 'A dry-aged steak resting after the grill',
-      'stats.years': 'Years of Craft',
-      'stats.rating': 'Guest Rating',
-      'stats.fresh': 'Fresh Daily',
       'res.title': 'Reserve Your Table',
       'res.perk1': 'Complimentary welcome drink for every guest',
       'res.perk2': "Chef's counter seats for parties of two",
       'res.perk3': 'Private dining room for 8 or more guests',
       'res.name': 'Full Name',
-      'res.namePh': 'e.g. Omar Al-Hakimi',
+      'res.namePh': 'Enter your full name',
       'res.phone': 'Phone Number',
       'res.date': 'Date',
       'res.datePh': 'Select a date',
@@ -111,7 +108,27 @@
       'guests.count.few': '{n} Guests',
       'guests.count.many': '{n} Guests',
       'guests.plus': '10+ Guests',
-      'rev.title': 'What Our Guests Say',
+      'rev.title': 'Reviews',
+      'rv.l5': 'Excellent',
+      'rv.l4': 'Good',
+      'rv.l3': 'Average',
+      'rv.l2': 'Poor',
+      'rv.l1': 'Terrible',
+      'rv.total.one': '1 review',
+      'rv.total.other': '{n} reviews',
+      'rv.write': 'Write a Review',
+      'rv.close': 'Close',
+      'rv.name': 'Your Name',
+      'rv.namePh': 'Enter your name',
+      'rv.rating': 'Your Rating',
+      'rv.starsAria': '{n} out of 5',
+      'rv.comment': 'Your Comment',
+      'rv.commentPh': 'Share your experience…',
+      'rv.submit': 'Submit Review',
+      'rv.errName': 'Please enter your name (at least 2 characters).',
+      'rv.errRating': 'Please choose a rating from 1 to 5.',
+      'rv.errText': 'Please write a comment (at least 5 characters).',
+      'rv.thanks': 'Thank you for your review!',
       'review.1.text': "The AURA Wagyu is the best burger I have ever eaten, full stop. Juicy, smoky and perfectly balanced — I'm already planning my next visit.",
       'review.1.name': 'Omar Al-Hakimi',
       'review.1.meta': 'Food blogger',
@@ -169,7 +186,6 @@
       'toast.removed': '{name} removed',
       'toast.cleared': 'Your order has been cleared',
       'toast.emptyCart': 'Add something delicious first',
-      'toast.reserved': 'Reservation confirmed',
 
       'wa.orderTitle': 'New Order — AURA | أورا',
       'wa.greeting': 'Hello AURA, I would like to place the following order:',
@@ -240,15 +256,12 @@
       'story.sauce.title': 'صلصات محضّرة يدوياً',
       'story.sauce.text': 'نحضّر صوص الأيولي، البصل المكرمل، والصلصات الخاصة بكميات محدودة كل صباح.',
       'story.imgAlt': 'قطعة ستيك معتّق مشوية بإتقان',
-      'stats.years': 'سنوات من الخبرة',
-      'stats.rating': 'تقييم الضيوف',
-      'stats.fresh': 'طازج يومياً',
       'res.title': 'احجز طاولتك',
       'res.perk1': 'مشروب ترحيبي مجاني لكل ضيف',
       'res.perk2': 'مقاعد مميزة على بار الشيف لشخصين',
       'res.perk3': 'قاعة طعام خاصة للمجموعات (٨ ضيوف فأكثر)',
       'res.name': 'الاسم الكامل',
-      'res.namePh': 'مثال: عمر الحكيمي',
+      'res.namePh': 'أدخل الاسم الثلاثي',
       'res.phone': 'رقم الهاتف',
       'res.date': 'التاريخ',
       'res.datePh': 'اختر التاريخ',
@@ -284,7 +297,28 @@
       'guests.count.many': '{n} ضيفاً',
       'guests.count.other': '{n} ضيف',
       'guests.plus': '١٠+ ضيوف',
-      'rev.title': 'ماذا يقول ضيوفنا',
+      'rev.title': 'التعليقات',
+      'rv.l5': 'ممتاز',
+      'rv.l4': 'جيد',
+      'rv.l3': 'متوسط',
+      'rv.l2': 'سيئ',
+      'rv.l1': 'سيئ جداً',
+      'rv.total.one': 'تعليق واحد',
+      'rv.total.two': 'تعليقان',
+      'rv.total.other': '{n} تعليق',
+      'rv.write': 'اكتب تعليقاً',
+      'rv.close': 'إغلاق',
+      'rv.name': 'الاسم',
+      'rv.namePh': 'اكتب الاسم',
+      'rv.rating': 'تقييمك',
+      'rv.starsAria': '{n} من 5',
+      'rv.comment': 'تعليقك',
+      'rv.commentPh': 'شاركنا تجربتك…',
+      'rv.submit': 'إرسال التعليق',
+      'rv.errName': 'يرجى إدخال اسمك (حرفان على الأقل).',
+      'rv.errRating': 'يرجى اختيار تقييم من 1 إلى 5.',
+      'rv.errText': 'يرجى كتابة تعليق (5 أحرف على الأقل).',
+      'rv.thanks': 'شكراً لك على تعليقك!',
       'review.1.text': 'برجر أورا واغيو هو أفضل برجر تذوقته على الإطلاق. طري، مدخّن، ونكهاته متوازنة بشكل رائع — بالتأكيد سأكرر الزيارة قريباً.',
       'review.1.name': 'عمر الحكيمي',
       'review.1.meta': 'مدوّن طعام',
@@ -343,7 +377,6 @@
       'toast.removed': 'تمت إزالة {name}',
       'toast.cleared': 'تم إفراغ السلة',
       'toast.emptyCart': 'أضف طبقاً شهياً أولاً',
-      'toast.reserved': 'تم تأكيد الحجز',
 
       'wa.orderTitle': 'طلب جديد — AURA | أورا',
       'wa.greeting': 'مرحباً أورا، أرغب في تقديم الطلب التالي:',
@@ -412,7 +445,7 @@
     if (!SUPPORTED.includes(lang)) lang = DEFAULT_LANG;
     const changed = lang !== current;
     current = lang;
-    try { localStorage.setItem(STORAGE_KEY, lang); } catch (e) {  }
+    try { localStorage.setItem(STORAGE_KEY, lang); } catch (e) { }
     applyDocument();
     if (changed || (opts && opts.force)) listeners.forEach((fn) => fn(current));
   }
